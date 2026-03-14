@@ -9,7 +9,15 @@ import Intake from "./pages/Intake";
 import HPActionIntake from "./pages/HPActionIntake";
 import NotFound from "./pages/NotFound";
 
+//Test:
+import DevQuestionnaireViewer from "./pages/__dev__/DevQuestionnaireViewer";
+import PDFViewerPage from "@/components/pdf/PDFViewerPage"
+
 const queryClient = new QueryClient();
+
+import DevLanding from "./pages/__dev__/DevLanding";
+// ...
+
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
@@ -19,11 +27,14 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
+          <Route path="/dev/*" element={<DevLanding />} />
           <Route path="/start" element={<Start />} />
           <Route path="/intake" element={<Intake />} />
           <Route path="/hp-action" element={<HPActionIntake />} />
           <Route path="*" element={<NotFound />} />
-        </Routes>
+          <Route path="/pdf/:templateId" element={<PDFViewerPage />} />
+          {import.meta.env.DEV && (  <Route path="/dev/questionnaire" element={<DevQuestionnaireViewer />} />)}
+          </Routes>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>

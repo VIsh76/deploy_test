@@ -1,0 +1,78 @@
+[
+    {
+      "id": "defendant",
+      "label": "Defendant",
+      "description": "The person or business you are filing against. Use their exact legal name — this is required for an enforceable judgment.",
+      "questions": [
+        {
+          "id": "DEFENDANTS_FIRST_NAME",
+          "questionText": "Defendant's first name",
+          "helperText": "If a business, leave this blank and enter the full business name in Last Name / Business Name.",
+          "type": "text",
+          "required": false
+        },
+        {
+          "id": "DEFENDANTS_MIDDLE_INITIAL",
+          "questionText": "Defendant's middle initial",
+          "helperText": "Optional.",
+          "type": "text",
+          "required": false,
+          "validation": [
+            { "type": "maxLength", "value": 1, "message": "Enter one letter only." }
+          ]
+        },
+        {
+          "id": "DEFENDANTS_LAST_NAME",
+          "questionText": "Last name or full business name",
+          "helperText": "For businesses, enter the full legal name (e.g. ABC Properties LLC). Find it at www.dos.ny.gov if unsure.",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "DEFENDANTS_ADDRESS",
+          "questionText": "Defendant's street address",
+          "helperText": "No P.O. Box — a physical street address is required by the court.",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "DEFENDANTS_BOROUGH_CITY",
+          "questionText": "Borough / City",
+          "helperText": "e.g. Brooklyn, Manhattan, Queens…",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "DEFENDANTS_ZIP",
+          "questionText": "ZIP code",
+          "helperText": "",
+          "type": "text",
+          "required": true,
+          "validation": [
+            { "type": "pattern", "value": "^\\d{5}(-\\d{4})?$", "message": "Enter a valid ZIP code." }
+          ]
+        },
+        {
+          "id": "DEFENDANTS_OTHER_INFO",
+          "questionText": "Other info",
+          "helperText": "Optional — e.g. Doing Business As, In Care Of, Attention To.",
+          "type": "text",
+          "required": false
+        },
+        {
+          "id": "Defendants_Phone_No",
+          "questionText": "Defendant's phone number",
+          "helperText": "Optional — include if known.",
+          "type": "tel",
+          "required": false
+        },
+        {
+          "id": "Defendants_Email",
+          "questionText": "Defendant's email address",
+          "helperText": "Optional — include if known.",
+          "type": "email",
+          "required": false
+        }
+      ]
+    }
+  ]

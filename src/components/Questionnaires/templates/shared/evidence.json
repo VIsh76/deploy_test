@@ -1,0 +1,49 @@
+[
+    {
+      "id": "evidence",
+      "label": "Evidence",
+      "description": "What documentation do you have to support your claim?",
+      "questions": [
+        {
+          "id": "has_photos",
+          "questionText": "Do you have photos of the apartment?",
+          "helperText": "Move-in or move-out photos showing the condition of the apartment.",
+          "type": "boolean",
+          "required": true,
+          "options": [
+            { "value": "true",  "label": "Yes" },
+            { "value": "false", "label": "No" }
+          ]
+        },
+        {
+          "id": "has_receipts",
+          "questionText": "Do you have receipts or bank records showing you paid the deposit?",
+          "helperText": "A cancelled check, bank statement, or receipt from your landlord.",
+          "type": "boolean",
+          "required": true,
+          "options": [
+            { "value": "true",  "label": "Yes" },
+            { "value": "false", "label": "No" }
+          ]
+        },
+        {
+          "id": "has_lease",
+          "questionText": "Do you have a copy of your lease?",
+          "helperText": "The lease confirms the deposit amount and the landlord's legal name.",
+          "type": "boolean",
+          "required": false,
+          "options": [
+            { "value": "true",  "label": "Yes" },
+            { "value": "false", "label": "No" }
+          ]
+        },
+        {
+          "id": "additional_notes",
+          "questionText": "Anything else we should know?",
+          "helperText": "Optional. Any other details about your situation. Keep it brief.",
+          "type": "textarea",
+          "required": false
+        }
+      ]
+    }
+  ]

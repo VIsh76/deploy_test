@@ -1,0 +1,88 @@
+[
+    {
+      "id": "claimant",
+      "label": "Your info",
+      "description": "Your information as it will appear on court documents.",
+      "questions": [
+        {
+          "id": "CLAIMENT_FIRST_NAME",
+          "questionText": "First name",
+          "helperText": "Your legal first name exactly as it appears on ID.",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "CLAIMENT_MIDDLE_INITIAL",
+          "questionText": "Middle initial",
+          "helperText": "Optional.",
+          "type": "text",
+          "required": false,
+          "validation": [
+            { "type": "maxLength", "value": 1, "message": "Enter one letter only." }
+          ]
+        },
+        {
+          "id": "CLAIMENT_LAST_NAME",
+          "questionText": "Last name",
+          "helperText": "Your legal last name.",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "CLAIMENT_ADDRESS",
+          "questionText": "Street address",
+          "helperText": "No P.O. Box — a physical street address is required.",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "CLAIMENT_BOROUGH_CITY",
+          "questionText": "Borough / City",
+          "helperText": "e.g. Brooklyn, Manhattan, Queens…",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "CLAIMENT_STATE",
+          "questionText": "State",
+          "helperText": "Two-letter abbreviation, e.g. NY.",
+          "type": "text",
+          "required": true,
+          "validation": [
+            { "type": "maxLength", "value": 2, "message": "Use two-letter state abbreviation (e.g. NY)." }
+          ]
+        },
+        {
+          "id": "CLAIMENT_ZIP",
+          "questionText": "ZIP code",
+          "helperText": "",
+          "type": "text",
+          "required": true,
+          "validation": [
+            { "type": "pattern", "value": "^\\d{5}(-\\d{4})?$", "message": "Enter a valid ZIP code." }
+          ]
+        },
+        {
+          "id": "CLAIMENT_OTHER_INFO",
+          "questionText": "Other info",
+          "helperText": "Optional — e.g. Doing Business As, In Care Of, Attention To.",
+          "type": "text",
+          "required": false
+        },
+        {
+          "id": "Claimant_Phone_No",
+          "questionText": "Your phone number",
+          "helperText": "Optional but recommended. The court may need to reach you.",
+          "type": "tel",
+          "required": false
+        },
+        {
+          "id": "Claimant_EMAIL",
+          "questionText": "Your email address",
+          "helperText": "Optional. We'll send you a copy of your completed documents.",
+          "type": "email",
+          "required": false
+        }
+      ]
+    }
+  ]

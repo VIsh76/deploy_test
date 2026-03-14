@@ -1,0 +1,80 @@
+{
+  "id": "security_deposit",
+  "name": "Security Deposit Claim",
+  "jurisdiction": "NYC",
+  "steps": [
+    {
+      "id": "basics",
+      "label": "Basics",
+      "description": "Let's start with the key dates and amounts.",
+      "questions": [
+        {
+          "id": "move_out_date",
+          "questionText": "When did you move out?",
+          "helperText": "In NYC, landlords have 14 days after move-out to return your deposit. This date determines your filing deadlines.",
+          "type": "date",
+          "required": true
+        },
+        {
+          "id": "deposit_amount",
+          "questionText": "How much was your security deposit?",
+          "helperText": "Usually one month's rent. Check your original lease if you're not sure.",
+          "type": "currency",
+          "required": true
+        },
+        {
+          "id": "amount_returned",
+          "questionText": "How much did your landlord return?",
+          "helperText": "Enter $0 if they haven't returned anything.",
+          "type": "currency",
+          "required": true
+        },
+        {
+          "id": "monthly_rent",
+          "questionText": "What was your monthly rent?",
+          "helperText": "Used to verify the deposit didn't exceed legal limits (NYC caps deposits at one month's rent).",
+          "type": "currency",
+          "required": false
+        }
+      ]
+    },
+    { "$ref": "shared/landlord" },
+    {
+      "id": "what_happened",
+      "label": "What happened",
+      "description": "Help us understand the dispute so we can evaluate your case.",
+      "questions": [
+        {
+          "id": "received_itemized_statement",
+          "questionText": "Did your landlord send you an itemized statement?",
+          "helperText": "In NYC, landlords must send a written list of any deductions within 14 days. This is a key legal requirement.",
+          "type": "select",
+          "required": true,
+          "options": [
+            { "value": "yes",     "label": "Yes, I received one",           "description": "A written breakdown of deductions" },
+            { "value": "no",      "label": "No, I never received anything",  "description": "No letter, email, or statement at all" },
+            { "value": "partial", "label": "Sort of — it was incomplete",    "description": "Received something, but vague or missing details" }
+          ]
+        },
+        {
+          "id": "deduction_reasons",
+          "questionText": "What reasons did they give for keeping your money?",
+          "helperText": "Select all that apply. This helps us evaluate if the deductions are legally valid.",
+          "type": "multiselect",
+          "required": false,
+          "showWhen": { "fieldId": "received_itemized_statement", "equals": ["yes", "partial"] },
+          "options": [
+            { "value": "cleaning",    "label": "Cleaning fees",    "description": "Charged for cleaning beyond normal wear" },
+            { "value": "damage",      "label": "Damage repairs",   "description": "Holes, broken fixtures, stains, etc." },
+            { "value": "unpaid_rent", "label": "Unpaid rent",      "description": "They claim you owe back rent" },
+            { "value": "painting",    "label": "Painting",         "description": "Charged to repaint walls" },
+            { "value": "other",       "label": "Other deductions", "description": "Fees not listed above" },
+            { "value": "none_given",  "label": "No reason given",  "description": "They didn't explain why" }
+          ]
+        }
+      ]
+    },
+    { "$ref": "shared/evidence" },
+    { "$ref": "shared/claimant" }
+  ]
+}

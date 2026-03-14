@@ -1,0 +1,41 @@
+[
+    {
+      "id": "landlord",
+      "label": "Landlord",
+      "description": "We need accurate landlord details to address court papers correctly.",
+      "questions": [
+        {
+          "id": "landlord_type",
+          "questionText": "Is your landlord a person or a company?",
+          "helperText": "Check your lease — the landlord is listed at the top. This affects how we address legal papers.",
+          "type": "select",
+          "required": true,
+          "options": [
+            { "value": "individual", "label": "Individual person", "description": "A person's name (e.g. John Smith)" },
+            { "value": "company",    "label": "Company or LLC",    "description": "A business name (e.g. ABC Properties LLC)" }
+          ]
+        },
+        {
+          "id": "landlord_name",
+          "questionText": "What is your landlord's name?",
+          "helperText": "Match exactly what's on your lease. Spelling matters for legal documents.",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "property_address",
+          "questionText": "What was the address of your rental?",
+          "helperText": "The apartment you moved out of. Include unit number.",
+          "type": "address",
+          "required": true
+        },
+        {
+          "id": "landlord_address",
+          "questionText": "Where should court papers be sent to your landlord?",
+          "helperText": "Usually their office or home address. Find this on your lease or rent checks.",
+          "type": "address",
+          "required": false
+        }
+      ]
+    }
+  ]
