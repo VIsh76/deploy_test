@@ -8,12 +8,13 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Index              from "./pages/Index";
 import Start              from "./pages/Start";
 import Intake             from "./pages/Intake";            // legacy security deposit
+import DepositPage        from "./pages/DepositPage";       // new deposit questionnaire
 import CaseEvaluation     from "./pages/CaseEvaluation";    // /evaluate
 import HPActionIntake     from "./pages/HPActionIntake";    // /intake/hp-action
 import HPActionNextSteps  from "./pages/HPActionNextSteps"; // /intake/hp-action/next-steps
 import NotFound           from "./pages/NotFound";
 
-// PDF / review (existing)
+// PDF / review
 import PDFViewerPage      from "@/components/pdf/PDFViewerPage";
 import AnswersReviewPage  from "@/components/pdf/AnswersReviewPage";
 
@@ -36,28 +37,25 @@ const App = () => (
           <Route path="/start" element={<Start />} />
 
           {/* ── Case Evaluation ───────────────────────────────── */}
-          {/*  /evaluate → 3-step triage questionnaire             */}
-          {/*  If eligible: auto-navigates to /intake/hp-action    */}
-          {/*  If ineligible: shows result screen                  */}
           <Route path="/evaluate" element={<CaseEvaluation />} />
 
           {/* ── HP Action intake flow ─────────────────────────── */}
-          {/*  /intake/hp-action          → questionnaire          */}
-          {/*  /intake/hp-action/next-steps → filing instructions  */}
           <Route path="/intake/hp-action"            element={<HPActionIntake />} />
           <Route path="/intake/hp-action/next-steps" element={<HPActionNextSteps />} />
 
+          {/* ── Deposit intake flow ───────────────────────────── */}
+          <Route path="/intake/deposit" element={<DepositPage />} />
+
           {/* ── Legacy redirects ──────────────────────────────── */}
-          {/*  Old routes redirect to new equivalents              */}
           <Route path="/hp-action" element={<Navigate to="/intake/hp-action" replace />} />
-          <Route path="/intake"    element={<Intake />} />  {/* security deposit — unchanged */}
+          <Route path="/intake"    element={<Intake />} />  {/* legacy — unchanged */}
 
           {/* ── PDF generation ────────────────────────────────── */}
           <Route path="/pdf/:templateId" element={<PDFViewerPage />} />
 
           {/* ── Dev ───────────────────────────────────────────── */}
-          <Route path="/dev/*"                              element={<DevLanding />} />
-          <Route path="/dev/questionnaires/answers-review"  element={<AnswersReviewPage />} />
+          <Route path="/dev/*"                             element={<DevLanding />} />
+          <Route path="/dev/questionnaires/answers-review" element={<AnswersReviewPage />} />
           {import.meta.env.DEV && (
             <Route path="/dev/questionnaire" element={<DevQuestionnaireViewer />} />
           )}

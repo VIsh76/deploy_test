@@ -1,13 +1,14 @@
 import { Info } from "lucide-react";
 import { cn } from "@/lib/utils";
-import type { QuestionField, QuestionnaireAnswers, QuestionnaireValue } from "./types";
+import type { QuestionField, QuestionnaireAnswers, QuestionnaireValue, UploadedFile } from "./types";
 
-import QuestionText    from "./QuestionTypes/QuestionText";
-import QuestionDate    from "./QuestionTypes/QuestionDate";
-import QuestionBoolean from "./QuestionTypes/QuestionBoolean";
-import QuestionNumber  from "./QuestionTypes/QuestionNumber";
-import QuestionSelect  from "./QuestionTypes/QuestionSelect";
-import QuestionAddress from "./QuestionTypes/QuestionAddress";
+import QuestionText       from "./QuestionTypes/QuestionText";
+import QuestionDate       from "./QuestionTypes/QuestionDate";
+import QuestionBoolean    from "./QuestionTypes/QuestionBoolean";
+import QuestionNumber     from "./QuestionTypes/QuestionNumber";
+import QuestionSelect     from "./QuestionTypes/QuestionSelect";
+import QuestionAddress    from "./QuestionTypes/QuestionAddress";
+import QuestionFileUpload from "./QuestionTypes/QuestionFileUpload";
 
 /**
  * QUESTION STEP
@@ -16,10 +17,20 @@ import QuestionAddress from "./QuestionTypes/QuestionAddress";
  * visual shell. Delegates the actual input to the appropriate QuestionType
  * component based on field.type.
  *
- * The parent (Questionnaire) is responsible for:
+ * Supported field types
+ * ─────────────────────
+ *   text | textarea | email | tel  →  QuestionText
+ *   date | date_approximate        →  QuestionDate
+ *   boolean                        →  QuestionBoolean
+ *   number | currency              →  QuestionNumber
+ *   select | multiselect           →  QuestionSelect
+ *   address                        →  QuestionAddress
+ *   file_upload                    →  QuestionFileUpload
+ *
+ * The parent (Questionnaire / useQuestionnaire) is responsible for:
  *   - visibility gating (showWhen)
  *   - providing + updating answers
- *   - showing errors
+ *   - surfacing validation errors
  */
 
 interface Props {
@@ -103,6 +114,16 @@ const QuestionStep = ({ field, answers, onChange, error, autoFocus }: Props) => 
           />
         );
 
+      case "file_upload":
+        return (
+          <QuestionFileUpload
+            field={field}
+            value={value as UploadedFile | null | undefined}
+            onChange={(v) => onChange(field.id, v)}
+            error={error}
+          />
+        );
+
       default:
         return (
           <p className="text-sm text-destructive">
@@ -119,7 +140,9 @@ const QuestionStep = ({ field, answers, onChange, error, autoFocus }: Props) => 
         <h2 className="text-xl font-bold text-foreground leading-snug">
           {field.questionText}
           {field.required && (
-            <span className="text-destructive ml-1 text-base font-normal" aria-hidden>*</span>
+            <span className="text-destructive ml-1 text-base font-normal" aria-hidden>
+              *
+            </span>
           )}
         </h2>
 
@@ -134,8 +157,8 @@ const QuestionStep = ({ field, answers, onChange, error, autoFocus }: Props) => 
       {/* Input */}
       <div className="pt-2">{renderInput()}</div>
 
-      {/* Inline error */}
-      {error && (
+      {/* Inline error (shown for non-file-upload types; file_upload renders its own) */}
+      {error && field.type !== "file_upload" && (
         <p className={cn("text-sm text-destructive flex items-center gap-2 animate-fade-in")}>
           <span className="w-1.5 h-1.5 rounded-full bg-destructive shrink-0" />
           {error}

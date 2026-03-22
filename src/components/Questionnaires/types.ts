@@ -40,7 +40,68 @@ export type QuestionType =
   | "boolean"
   | "select"
   | "multiselect"
-  | "address";
+  | "address"
+  /**
+   * file_upload — single-file upload field.
+   *
+   * Stored value shape: UploadedFile | null
+   *
+   * The file is stored as a base64 dataUrl so it survives localStorage
+   * serialisation (auto-save) and can be passed to the Anthropic API.
+   * At PDF generation time, the file is appended as an extra page(s)
+   * after the filled form — PDFs are merged, images are drawn on a
+   * labelled page.
+   *
+   * Field config options:
+   *   accept     — MIME filter string, e.g. "application/pdf,image/*"
+   *                Passed directly to the <input accept="..."> attribute.
+   *                Defaults to "*" (any file).
+   *   maxSizeMb  — Soft limit in megabytes. Validated before storing.
+   *                Shows an inline error if exceeded. Defaults to 10.
+   *
+   * Example JSON:
+   *   {
+   *     "id": "lease_upload",
+   *     "questionText": "Upload your lease",
+   *     "helperText": "PDF or photo of your signed lease agreement.",
+   *     "type": "file_upload",
+   *     "required": false,
+   *     "accept": "application/pdf,image/*",
+   *     "maxSizeMb": 10
+   *   }
+   */
+  | "file_upload";
+
+// ─── Uploaded file value ───────────────────────────────────────────────────
+
+/**
+ * UploadedFile
+ *
+ * The value stored in answers[fieldId] when a user uploads a file.
+ * Serialisable to JSON so it survives localStorage auto-save.
+ *
+ * Set to null when the user removes a previously uploaded file.
+ * Undefined means the field was never interacted with.
+ *
+ * Fields:
+ *   label      — copied from field.questionText at upload time.
+ *                Used as a page heading when appending to the PDF so
+ *                the judge can identify each document.
+ *   fileName   — original filename from the user's filesystem.
+ *   dataUrl    — full base64 data URL ("data:<mime>;base64,<data>").
+ *                Can be passed directly to pdf-lib for embedding,
+ *                or to the Anthropic API as a document source.
+ *   mimeType   — e.g. "application/pdf", "image/jpeg", "image/png".
+ *   sizeBytes  — raw byte count. Used for display ("2.3 MB") and for
+ *                soft size validation before storing.
+ */
+export interface UploadedFile {
+  label: string;
+  fileName: string;
+  dataUrl: string;
+  mimeType: string;
+  sizeBytes: number;
+}
 
 export interface SelectOption {
   value: string;
@@ -48,6 +109,10 @@ export interface SelectOption {
   description?: string;
   triggerSubTemplate?: string;
 }
+
+// Re-export for backwards compat — callers that imported QuestionOption
+// from this file continue to work.
+export type QuestionOption = SelectOption;
 
 export interface ValidationRule {
   type: "minLength" | "maxLength" | "min" | "max" | "pattern";
@@ -75,6 +140,20 @@ export interface QuestionField {
   min?: number;
   max?: number;
   placeholder?: string;
+  /**
+   * file_upload fields only.
+   * MIME type filter passed to <input accept="...">.
+   * Example: "application/pdf,image/*"
+   * Defaults to "*" (any file type accepted).
+   */
+  accept?: string;
+  /**
+   * file_upload fields only.
+   * Maximum allowed file size in megabytes.
+   * Validated client-side before storing. Shows an inline error if exceeded.
+   * Defaults to 10 MB.
+   */
+  maxSizeMb?: number;
 }
 
 // ─── Step types ────────────────────────────────────────────────────────────
@@ -125,9 +204,6 @@ export type SharedStepTemplate = QuestionnaireStep[];
 /**
  * The main questionnaire template.
  * steps[] may contain inline steps or $ref entries.
- *
- * At runtime, call resolveTemplate(template, sharedLoader) to get a
- * ResolvedQuestionnaireTemplate where all steps are fully expanded.
  */
 export interface QuestionnaireTemplate {
   id: string;
@@ -152,14 +228,40 @@ export interface ResolvedQuestionnaireTemplate {
 
 // ─── Answer types ──────────────────────────────────────────────────────────
 
+/**
+ * ApproximateDate — value shape for "date_approximate" fields.
+ */
+export interface ApproximateDate {
+  date?: Date;
+  isApproximate: boolean;
+  approximateText?: string;
+}
+
+/**
+ * AddressValue — value shape for "address" fields.
+ */
+export interface AddressValue {
+  street: string;
+  unit?: string;
+  city: string;
+  state: string;
+  zip: string;
+}
+
 export type QuestionnaireValue =
   | string
   | boolean
   | number
   | Date
   | string[]
-  | { date: Date; isApproximate: boolean; approximateText?: string }
-  | { street: string; unit?: string; city: string; state: string; zip: string }
+  | ApproximateDate
+  | AddressValue
+  /**
+   * UploadedFile — value for "file_upload" fields.
+   * null means the user actively removed a previously uploaded file.
+   * undefined (absent key) means the field was never interacted with.
+   */
+  | UploadedFile
   | null
   | undefined;
 

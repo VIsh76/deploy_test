@@ -1,9 +1,34 @@
 import { useState, useCallback, useEffect } from "react";
-import { PDFDocument, PDFTextField, PDFCheckBox, PDFRadioGroup, PDFDropdown } from "pdf-lib";
+import { PDFDocument, PDFTextField, PDFCheckBox, PDFRadioGroup, PDFDropdown, StandardFonts, rgb, degrees } from "pdf-lib";
 import type { QuestionnaireAnswers } from "@/components/Questionnaires/types";
 import type { PDFFormConfig, PDFFieldValues, PDFGenerationResult, PDFGenerationState } from "./types";
-import { buildFieldValues } from "./coerce";
+import { buildFieldValues, extractUploadedFiles } from "./coerce";
 
+/**
+ * usePDFGeneration
+ *
+ * React hook that manages the full PDF generation lifecycle:
+ *
+ *   1. buildFieldValues()      — coerce questionnaire answers → PDF field map
+ *   2. Apply config.overrides  — computed / transformed values
+ *   3. Fetch PDF template      — from /public/pdf-forms/<config.pdfFile>
+ *   4. fillForm()              — write values into AcroForm fields
+ *   5. appendUploadedFiles()   — attach uploaded docs as extra pages
+ *   6. Serialize + create blob URL for inline preview
+ *
+ * Falls back to a text-summary PDF if the template file is not found.
+ *
+ * Usage
+ * ─────
+ *   const { state, generate, download } = usePDFGeneration(config, answers);
+ *   useEffect(() => { generate(); }, []);
+ *
+ * State shape
+ * ───────────
+ *   status   "idle" | "generating" | "ready" | "error"
+ *   result   { blob, fileName, previewUrl } | null
+ *   error    string | null
+ */
 export const usePDFGeneration = (
   config: PDFFormConfig,
   answers: QuestionnaireAnswers,
@@ -15,6 +40,7 @@ export const usePDFGeneration = (
     error: null,
   });
 
+  // Revoke blob URL on unmount to avoid memory leaks
   useEffect(() => {
     return () => {
       if (state.result?.previewUrl) URL.revokeObjectURL(state.result.previewUrl);
@@ -25,7 +51,7 @@ export const usePDFGeneration = (
     setState({ status: "generating", result: null, error: null });
 
     try {
-      // ── 1. Build field values ────────────────────────────────
+      // ── 1. Build field values ──────────────────────────────────────────
       const autoValues: PDFFieldValues = buildFieldValues(answers);
 
       if (config.overrides) {
@@ -34,12 +60,12 @@ export const usePDFGeneration = (
         }
       }
 
-      // ── 2. postProcess (e.g. expand grouped checkboxes) ──────
+      // ── 2. postProcess ─────────────────────────────────────────────────
       const finalValues: PDFFieldValues = config.postProcess
         ? config.postProcess(autoValues, answers)
         : autoValues;
 
-      // ── 3. Log all computed field values before touching PDF ─
+      // ── 3. Log field map ───────────────────────────────────────────────
       console.group("📄 PDF Generation — " + config.pdfFile);
       console.log("All mapped field values:");
       console.table(
@@ -51,7 +77,7 @@ export const usePDFGeneration = (
       );
       console.groupEnd();
 
-      // ── 4. Fetch PDF ─────────────────────────────────────────
+      // ── 4. Fetch PDF template ──────────────────────────────────────────
       let pdfDoc: PDFDocument;
       const pdfUrl = `/pdf-forms/${config.pdfFile}`;
       const response = await fetch(pdfUrl);
@@ -65,7 +91,10 @@ export const usePDFGeneration = (
         pdfDoc = await buildFallbackPDF(config.pdfFile, finalValues);
       }
 
-      // ── 4. Serialize ─────────────────────────────────────────
+      // ── 5. Append uploaded files as extra pages ────────────────────────
+      await appendUploadedFiles(pdfDoc, answers);
+
+      // ── 6. Serialize ───────────────────────────────────────────────────
       const blob = await pdfDoc.save();
       const blobObj = new Blob([blob], { type: "application/pdf" });
       const previewUrl = URL.createObjectURL(blobObj);
@@ -96,12 +125,7 @@ export const usePDFGeneration = (
 function fillForm(pdfDoc: PDFDocument, values: PDFFieldValues, flatten: boolean) {
   const form = pdfDoc.getForm();
 
-  // ── Get fields defensively ───────────────────────────────────────────────
-  // form.getFields() throws UnexpectedObjectTypeError on PDFs with malformed
-  // or non-standard AcroForm entries (e.g. signature fields, badly exported PDFs).
-  // We fall back to iterating the raw AcroForm Kids array field-by-field.
   let fields: ReturnType<typeof form.getFields> = [];
-
   try {
     fields = form.getFields();
     console.log(`📋 Found ${fields.length} AcroForm fields via getFields()`);
@@ -116,23 +140,6 @@ function fillForm(pdfDoc: PDFDocument, values: PDFFieldValues, flatten: boolean)
     return;
   }
 
-  const getFieldType = (f: any) => {
-    if (f instanceof PDFTextField)  return "TextField";
-    if (f instanceof PDFCheckBox)   return "CheckBox";
-    if (f instanceof PDFRadioGroup) return "RadioGroup";
-    if (f instanceof PDFDropdown)   return "Dropdown";
-    return f.constructor.name;
-  };
-
-  // Log field map
-  console.group("📋 PDF AcroForm fields:");
-  console.table(fields.map(f => ({
-    name:     f.getName(),
-    type:     getFieldType(f),
-    hasValue: values[f.getName()] !== undefined,
-  })));
-  console.groupEnd();
-
   const matchedKeys = new Set<string>();
 
   for (const field of fields) {
@@ -145,7 +152,6 @@ function fillForm(pdfDoc: PDFDocument, values: PDFFieldValues, flatten: boolean)
     }
 
     const value = values[name];
-
     if (value === undefined) {
       console.warn(`⬜ No answer for PDF field "${name}" — left empty`);
       continue;
@@ -154,35 +160,27 @@ function fillForm(pdfDoc: PDFDocument, values: PDFFieldValues, flatten: boolean)
     matchedKeys.add(name);
 
     try {
-
       if (field instanceof PDFTextField) {
         field.setText(typeof value === "boolean" ? (value ? "Yes" : "No") : String(value));
         console.log(`✅ TextField  "${name}" = "${value}"`);
-
       } else if (field instanceof PDFCheckBox) {
         const checked = value === true || value === "true" || value === "yes" || value === "1";
         checked ? field.check() : field.uncheck();
         console.log(`✅ CheckBox   "${name}" = ${checked}`);
-
       } else if (field instanceof PDFRadioGroup) {
         field.select(String(value));
         console.log(`✅ RadioGroup "${name}" = "${value}"`);
-
       } else if (field instanceof PDFDropdown) {
         field.select(String(value));
         console.log(`✅ Dropdown   "${name}" = "${value}"`);
-
       } else {
         console.warn(`⚠️ Unsupported type "${field.constructor.name}" for field "${name}" — skipped`);
       }
-
     } catch (err) {
       console.warn(`❌ Failed to fill field "${name}":`, err);
-      // Never let one bad field break the rest
     }
   }
 
-  // Report unmatched answer keys
   const unmatched = Object.keys(values).filter(k => !matchedKeys.has(k));
   if (unmatched.length) {
     console.group(`⚠️ ${unmatched.length} answer key(s) with no matching PDF field:`);
@@ -196,22 +194,288 @@ function fillForm(pdfDoc: PDFDocument, values: PDFFieldValues, flatten: boolean)
   }
 }
 
+// ── Append uploaded files ──────────────────────────────────────────────────
+
 /**
- * Fallback field iterator — walks the raw AcroForm Kids array one entry at a
- * time, skipping any entry that throws. Used when form.getFields() itself fails
- * due to a malformed field in the PDF (e.g. unsigned signature fields,
- * non-standard widget annotations).
+ * appendUploadedFiles
+ *
+ * Iterates all UploadedFile values in the answers and appends each one
+ * to pdfDoc as additional pages after the filled form:
+ *
+ *   PDF files  → each page is copied directly into pdfDoc via copyPages().
+ *                A cover page is prepended with the file's label so the
+ *                reader knows what the document is.
+ *
+ *   Image files → embedded as JPEG or PNG on a new A4-sized page.
+ *                 The field label is drawn as a heading at the top,
+ *                 the image is scaled to fit below it with margins.
+ *
+ * Errors are caught per-file so one bad attachment never aborts the
+ * rest of the generation.
+ *
+ * Called after fillForm() and before pdfDoc.save().
  */
+async function appendUploadedFiles(
+  pdfDoc: PDFDocument,
+  answers: QuestionnaireAnswers
+): Promise<void> {
+  const files = extractUploadedFiles(answers);
+
+  if (files.length === 0) return;
+
+  console.group(`📎 Appending ${files.length} uploaded file(s)`);
+
+  // Embed fonts once for all cover / label pages
+  const fontBold   = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
+  const fontNormal = await pdfDoc.embedFont(StandardFonts.Helvetica);
+
+  for (const file of files) {
+    console.log(`  → ${file.fileName} (${file.mimeType})`);
+    try {
+      if (file.mimeType === "application/pdf") {
+        await appendPDF(pdfDoc, file, fontBold, fontNormal);
+      } else if (file.mimeType.startsWith("image/")) {
+        await appendImage(pdfDoc, file, fontBold, fontNormal);
+      } else {
+        // Non-visual file: add a text page noting the attachment by name
+        appendTextPage(pdfDoc, file, fontBold, fontNormal);
+        console.warn(`  ⚠️ Non-visual file type "${file.mimeType}" — added as text reference page`);
+      }
+    } catch (err) {
+      console.warn(`  ❌ Failed to append "${file.fileName}":`, err);
+      // Add a fallback error page so the attachment slot is not silently lost
+      appendErrorPage(pdfDoc, file, fontBold, fontNormal);
+    }
+  }
+
+  console.groupEnd();
+}
+
+/** Append all pages of an uploaded PDF, preceded by a labelled cover page */
+async function appendPDF(
+  dest: PDFDocument,
+  file: ReturnType<typeof extractUploadedFiles>[number],
+  fontBold: Awaited<ReturnType<typeof dest.embedFont>>,
+  fontNormal: Awaited<ReturnType<typeof dest.embedFont>>
+): Promise<void> {
+  // Strip the data URL prefix to get raw base64
+  const base64 = file.dataUrl.split(",")[1];
+  const bytes   = Uint8Array.from(atob(base64), c => c.charCodeAt(0));
+  const srcDoc  = await PDFDocument.load(bytes);
+
+  // Cover page
+  addCoverPage(dest, file, fontBold, fontNormal, srcDoc.getPageCount());
+
+  // Copy all pages
+  const pageIndices = srcDoc.getPageIndices();
+  const copied = await dest.copyPages(srcDoc, pageIndices);
+  copied.forEach(page => dest.addPage(page));
+}
+
+/** Embed an uploaded image on a new page with a label heading */
+async function appendImage(
+  dest: PDFDocument,
+  file: ReturnType<typeof extractUploadedFiles>[number],
+  fontBold: Awaited<ReturnType<typeof dest.embedFont>>,
+  fontNormal: Awaited<ReturnType<typeof dest.embedFont>>
+): Promise<void> {
+  const base64 = file.dataUrl.split(",")[1];
+  const bytes   = Uint8Array.from(atob(base64), c => c.charCodeAt(0));
+
+  // Embed based on MIME type — pdf-lib supports JPEG and PNG natively
+  let embeddedImage: Awaited<ReturnType<typeof dest.embedJpg>> | undefined;
+  try {
+    if (file.mimeType === "image/png") {
+      embeddedImage = await dest.embedPng(bytes);
+    } else {
+      // JPEG, WEBP converted to JPEG, etc.
+      embeddedImage = await dest.embedJpg(bytes);
+    }
+  } catch {
+    // If embedding fails (e.g. WEBP not supported), fall through to text page
+    appendTextPage(dest, file, fontBold, fontNormal);
+    return;
+  }
+
+  // A4 page dimensions (points): 595 × 842
+  const W = 595, H = 842;
+  const MARGIN = 50;
+  const HEADER_H = 80; // space reserved for the label heading
+
+  const page = dest.addPage([W, H]);
+
+  // Header area
+  drawPageHeader(page, file, fontBold, fontNormal, W, H, MARGIN);
+
+  // Image area: fill remaining space with aspect-ratio-preserving scaling
+  const availW = W - MARGIN * 2;
+  const availH = H - MARGIN - HEADER_H - MARGIN;
+
+  const imgDims = embeddedImage.scaleToFit(availW, availH);
+
+  const imgX = MARGIN + (availW - imgDims.width) / 2;
+  const imgY = MARGIN;
+
+  page.drawImage(embeddedImage, {
+    x: imgX,
+    y: imgY,
+    width: imgDims.width,
+    height: imgDims.height,
+  });
+}
+
+/** Add a text-only reference page for non-visual file types */
+function appendTextPage(
+  dest: PDFDocument,
+  file: ReturnType<typeof extractUploadedFiles>[number],
+  fontBold: Awaited<ReturnType<typeof dest.embedFont>>,
+  fontNormal: Awaited<ReturnType<typeof dest.embedFont>>
+): void {
+  const W = 595, H = 842, MARGIN = 50;
+  const page = dest.addPage([W, H]);
+  drawPageHeader(page, file, fontBold, fontNormal, W, H, MARGIN);
+
+  page.drawText("This file was attached but cannot be displayed inline.", {
+    x: MARGIN,
+    y: H / 2,
+    size: 11,
+    font: fontNormal,
+    color: rgb(0.4, 0.4, 0.4),
+  });
+  page.drawText(`File name: ${file.fileName}`, {
+    x: MARGIN,
+    y: H / 2 - 20,
+    size: 10,
+    font: fontNormal,
+    color: rgb(0.4, 0.4, 0.4),
+  });
+}
+
+/** Add an error reference page when a file fails to embed */
+function appendErrorPage(
+  dest: PDFDocument,
+  file: ReturnType<typeof extractUploadedFiles>[number],
+  fontBold: Awaited<ReturnType<typeof dest.embedFont>>,
+  fontNormal: Awaited<ReturnType<typeof dest.embedFont>>
+): void {
+  const W = 595, H = 842, MARGIN = 50;
+  const page = dest.addPage([W, H]);
+  drawPageHeader(page, file, fontBold, fontNormal, W, H, MARGIN);
+
+  page.drawText("⚠ This attachment could not be embedded.", {
+    x: MARGIN,
+    y: H / 2,
+    size: 11,
+    font: fontBold,
+    color: rgb(0.8, 0.3, 0.1),
+  });
+  page.drawText(`File name: ${file.fileName}`, {
+    x: MARGIN,
+    y: H / 2 - 20,
+    size: 10,
+    font: fontNormal,
+    color: rgb(0.4, 0.4, 0.4),
+  });
+  page.drawText("Please include a physical copy when filing with the court.", {
+    x: MARGIN,
+    y: H / 2 - 40,
+    size: 10,
+    font: fontNormal,
+    color: rgb(0.4, 0.4, 0.4),
+  });
+}
+
+/**
+ * addCoverPage
+ * Prepended before the pages of an appended PDF so the reader knows
+ * what they are looking at.
+ */
+function addCoverPage(
+  dest: PDFDocument,
+  file: ReturnType<typeof extractUploadedFiles>[number],
+  fontBold: Awaited<ReturnType<typeof dest.embedFont>>,
+  fontNormal: Awaited<ReturnType<typeof dest.embedFont>>,
+  pageCount: number
+): void {
+  const W = 595, H = 842, MARGIN = 50;
+  const page = dest.addPage([W, H]);
+  drawPageHeader(page, file, fontBold, fontNormal, W, H, MARGIN);
+
+  page.drawText(`This document (${pageCount} page${pageCount !== 1 ? "s" : ""}) follows on the next page${pageCount !== 1 ? "s" : ""}.`, {
+    x: MARGIN,
+    y: H / 2,
+    size: 11,
+    font: fontNormal,
+    color: rgb(0.35, 0.35, 0.35),
+  });
+}
+
+/**
+ * drawPageHeader
+ * Draws a consistent header band on an attachment page:
+ *   - "ATTACHMENT" label in small caps
+ *   - file.label (the question text) as the document title
+ *   - file.fileName in subdued text
+ *   - a dividing rule
+ */
+function drawPageHeader(
+  page: ReturnType<PDFDocument["addPage"]>,
+  file: ReturnType<typeof extractUploadedFiles>[number],
+  fontBold: Awaited<ReturnType<PDFDocument["embedFont"]>>,
+  fontNormal: Awaited<ReturnType<PDFDocument["embedFont"]>>,
+  W: number,
+  H: number,
+  MARGIN: number
+): void {
+  const TOP = H - MARGIN;
+
+  // "ATTACHMENT" eyebrow
+  page.drawText("ATTACHMENT", {
+    x: MARGIN,
+    y: TOP,
+    size: 8,
+    font: fontBold,
+    color: rgb(0.09, 0.35, 0.91),
+  });
+
+  // Label / title
+  page.drawText(file.label, {
+    x: MARGIN,
+    y: TOP - 18,
+    size: 14,
+    font: fontBold,
+    color: rgb(0.1, 0.1, 0.1),
+    maxWidth: W - MARGIN * 2,
+  });
+
+  // Filename
+  page.drawText(file.fileName, {
+    x: MARGIN,
+    y: TOP - 36,
+    size: 9,
+    font: fontNormal,
+    color: rgb(0.5, 0.5, 0.5),
+  });
+
+  // Divider rule
+  page.drawLine({
+    start: { x: MARGIN, y: TOP - 46 },
+    end:   { x: W - MARGIN, y: TOP - 46 },
+    thickness: 0.75,
+    color: rgb(0.09, 0.35, 0.91),
+  });
+}
+
+// ── Safe field iterator fallback ───────────────────────────────────────────
+
 function getSafeFields(form: any): any[] {
   const safe: any[] = [];
   try {
     const acroForm = form.acroForm;
     if (!acroForm) return safe;
-
     const allFields = acroForm.getAllFields?.() ?? [];
     for (const entry of allFields) {
       try {
-        // Trigger getName() to verify the field is readable
         entry.getName();
         safe.push(entry);
       } catch (err) {
@@ -224,10 +488,15 @@ function getSafeFields(form: any): any[] {
   return safe;
 }
 
-// ── Fallback PDF ───────────────────────────────────────────────────────────
+// ── Fallback PDF builder ───────────────────────────────────────────────────
 
+/**
+ * buildFallbackPDF
+ * Used when the PDF template file is not found at /public/pdf-forms/.
+ * Generates a plain text summary of all filled values so development
+ * can proceed without the real form file.
+ */
 async function buildFallbackPDF(pdfFile: string, values: PDFFieldValues): Promise<PDFDocument> {
-  const { rgb, StandardFonts, degrees } = await import("pdf-lib");
   const doc      = await PDFDocument.create();
   const font     = await doc.embedFont(StandardFonts.Helvetica);
   const fontBold = await doc.embedFont(StandardFonts.HelveticaBold);

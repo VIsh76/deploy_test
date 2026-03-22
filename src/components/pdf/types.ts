@@ -45,6 +45,7 @@ export interface PDFFormConfig {
    * add computed fields that don't exist as questionnaire fields.
    */
   overrides?: Record<string, PDFFieldValue | ((answers: QuestionnaireAnswers) => PDFFieldValue)>;
+  postProcess?: (values: PDFFieldValues, answers: QuestionnaireAnswers) => PDFFieldValues;
 }
 
 // ─── Registry ─────────────────────────────────────────────────────────────

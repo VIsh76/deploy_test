@@ -1,0 +1,91 @@
+{
+  "id": "deposit_claim",
+  "name": "Security Deposit Small Claim",
+  "jurisdiction": "NYC",
+  "steps": [
+    {
+      "id": "litigation",
+      "label": "Your claim",
+      "description": "Tell us about your deposit dispute.",
+      "questions": [
+        {
+          "id": "Date_of_Occurrence_or_Transaction",
+          "questionText": "When did you move out?",
+          "helperText": "In NYC, landlords have 14 days after move-out to return your deposit. This date starts the clock.",
+          "type": "date",
+          "required": true
+        },
+        {
+          "id": "deposit_amount",
+          "questionText": "How much was your security deposit?",
+          "helperText": "The total amount you originally paid — usually one month's rent. Check your lease if unsure.",
+          "type": "currency",
+          "required": true
+        },
+        {
+          "id": "amount_returned",
+          "questionText": "How much did your landlord return to you?",
+          "helperText": "Enter $0 if they returned nothing. Any partial amount counts.",
+          "type": "currency",
+          "required": true
+        },
+        {
+          "id": "TextBox_Other",
+          "questionText": "Briefly describe what happened",
+          "helperText": "One or two sentences. For example: 'Landlord kept entire deposit without explanation after I moved out on [date].'",
+          "type": "textarea",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "label": "Evidence",
+      "description": "Upload any documents that support your claim. All fields are optional — upload what you have.",
+      "questions": [
+        {
+          "id": "lease_upload",
+          "questionText": "Lease agreement",
+          "helperText": "A copy of your signed lease showing the deposit amount and landlord's name. PDF or photo.",
+          "type": "file_upload",
+          "required": false,
+          "accept": "application/pdf,image/*",
+          "maxSizeMb": 10
+        },
+        {
+          "id": "deposit_receipt_upload",
+          "questionText": "Proof of deposit payment",
+          "helperText": "A cancelled check, bank statement, or receipt showing you paid the deposit.",
+          "type": "file_upload",
+          "required": false,
+          "accept": "application/pdf,image/*",
+          "maxSizeMb": 10
+        },
+        {
+          "id": "move_out_photos_upload",
+          "questionText": "Move-out photos",
+          "helperText": "Photos of the apartment in good condition when you left. Strengthens your case if the landlord claims damage.",
+          "type": "file_upload",
+          "required": false,
+          "accept": "image/*",
+          "maxSizeMb": 10
+        },
+        {
+          "id": "landlord_letter_upload",
+          "questionText": "Itemized statement from landlord",
+          "helperText": "If the landlord sent a written list of deductions, upload it here. Absence of this letter is itself evidence in your favour.",
+          "type": "file_upload",
+          "required": false,
+          "accept": "application/pdf,image/*",
+          "maxSizeMb": 10
+        }
+      ]
+    },
+    {
+      "$ref": "shared/claimant"
+    },
+    {
+      "$ref": "shared/defendant"
+    }
+  ]
+}
