@@ -1,0 +1,108 @@
+{
+  "id": "case_evaluation",
+  "name": "HP Action Case Evaluation",
+  "jurisdiction": "NYC",
+  "steps": [
+    {
+      "id": "eligibility",
+      "label": "Eligibility",
+      "description": "A few quick questions to confirm HP Action is the right path.",
+      "questions": [
+        {
+          "id": "eval_is_nyc",
+          "questionText": "Is the rental property located in New York City?",
+          "helperText": "HP Actions can only be filed in NYC Housing Court for properties in the five boroughs.",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "id": "eval_is_current_tenant",
+          "questionText": "Are you currently living in the apartment?",
+          "helperText": "You must be a current tenant or lawful occupant to file an HP Action.",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "id": "eval_conditions_ongoing",
+          "questionText": "Are the housing conditions ongoing right now?",
+          "helperText": "HP Actions address active problems — not past damage you're seeking money for.",
+          "type": "boolean",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "conditions",
+      "label": "Conditions",
+      "description": "Tell us what conditions need to be fixed.",
+      "questions": [
+        {
+          "id": "eval_condition_types",
+          "questionText": "What conditions are you dealing with?",
+          "helperText": "Select all that apply.",
+          "type": "multiselect",
+          "required": true,
+          "options": [
+            { "value": "heat_hot_water", "label": "No heat or hot water",      "description": "Radiators not working, no hot water" },
+            { "value": "leaks",          "label": "Leaks or water damage",     "description": "Ceiling leaks, burst pipes, flooding" },
+            { "value": "mold",           "label": "Mold or mildew",            "description": "Visible mold, persistent dampness" },
+            { "value": "pests",          "label": "Pest infestation",          "description": "Roaches, mice, rats, bedbugs" },
+            { "value": "lead_paint",     "label": "Peeling or chipping paint", "description": "Especially urgent with children under 6" },
+            { "value": "structural",     "label": "Structural hazards",        "description": "Broken windows, doors, floors, ceilings" },
+            { "value": "electrical",     "label": "Electrical problems",       "description": "Exposed wiring, broken outlets, no power" },
+            { "value": "other",          "label": "Other habitability issue",  "description": "Any condition affecting health or safety" }
+          ]
+        },
+        {
+          "id": "eval_how_long",
+          "questionText": "How long have these conditions existed?",
+          "helperText": "Duration helps establish the landlord had reasonable time to fix the problem.",
+          "type": "select",
+          "required": true,
+          "options": [
+            { "value": "days",   "label": "A few days" },
+            { "value": "weeks",  "label": "A few weeks" },
+            { "value": "months", "label": "One to six months" },
+            { "value": "long",   "label": "More than six months" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "landlord",
+      "label": "Landlord",
+      "description": "What have you done to resolve this so far?",
+      "questions": [
+        {
+          "id": "eval_notified_landlord",
+          "questionText": "Have you notified your landlord about these conditions?",
+          "helperText": "Prior notice is not required to file but it strengthens your case.",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "id": "eval_landlord_response",
+          "questionText": "How did your landlord respond?",
+          "helperText": "Select the option that best describes what happened.",
+          "type": "select",
+          "required": true,
+          "showWhen": { "fieldId": "eval_notified_landlord", "equals": "true" },
+          "options": [
+            { "value": "ignored",  "label": "No response",        "description": "Landlord ignored the complaint" },
+            { "value": "promised", "label": "Promised to fix it", "description": "Nothing has been done yet" },
+            { "value": "partial",  "label": "Partially fixed",    "description": "Some work done but problem persists" },
+            { "value": "refused",  "label": "Refused to fix it",  "description": "Landlord explicitly declined" }
+          ]
+        },
+        {
+          "id": "eval_child_present",
+          "questionText": "Is a child under 6 years old present in the apartment?",
+          "helperText": "HPD prioritizes lead paint inspections when young children are present.",
+          "type": "boolean",
+          "required": true
+        }
+      ]
+    },
+    { "$ref": "shared/evidence" }
+  ]
+}
