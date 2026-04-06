@@ -14,7 +14,6 @@ import {
 
 // ─── Route registry ───────────────────────────────────────────────────────────
 
-import HPActionTest from "./questionnaires/HPAction";
 import DepositTest from "./questionnaires/Deposit";
 import NYCTest from "./questionnaires/NYCCourtTest.tsx";
 import AnswersReviewPage from "@/components/pdf/AnswersReviewPage";
@@ -27,7 +26,6 @@ export default function DevLanding() {
   return (
     <Routes>
       <Route path="/" element={<DevHub />} />  {/* the hub grid you already have */}
-      <Route path="questionnaires/hp-action" element={<HPActionTest />} />
       <Route path="questionnaires/deposit" element={<DepositTest />} />
       <Route path="questionnaires/nyc_court" element={<NYCTest />} />
       <Route path="questionnaires/answers-review" element={<AnswersReviewPage />} />
@@ -46,7 +44,6 @@ const ROUTES = [
       { label: "Index (Home)",    path: "/",          desc: "Landing page / marketing", status: "live" },
       { label: "Start",           path: "/start",     desc: "Claim type selector",       status: "live" },
       { label: "Intake",          path: "/intake",    desc: "Security deposit wizard",   status: "live" },
-      { label: "HP Action",       path: "/hp-action", desc: "CIV-LT-61 wizard",          status: "live" },
       { label: "NYC Court",       path: "/nyc_court", desc: "NYC pdf filling",          status: "live" },
     ],
   },
@@ -57,7 +54,6 @@ const ROUTES = [
     bg: "bg-emerald-500/10 border-emerald-500/20",
     items: [
       { label: "Questionnaire — Security Deposit", path: "questionnaires/deposit", desc: "Template-driven engine", status: "new" },
-      { label: "Questionnaire — HP Action",        path: "questionnaires/hp-action",        desc: "Template-driven engine", status: "new" },
       { label: "Questionnaire — NYC court",        path: "questionnaires/nyc_court",        desc: "Template-driven engine", status: "new" },
       { label: "Questionnaire — Review",        path: "questionnaires/answers-review",        desc: "Template-driven engine", status: "new" },
     ],
@@ -93,7 +89,6 @@ const STATUS_CONFIG = {
 
 const STORAGE_KEYS = [
   { key: "recourse_intake_draft",    label: "Security deposit draft" },
-  { key: "recourse_hp_action_draft", label: "HP Action draft" },
   { key: "recourse_nyc_draft", label: "NYC court" },
 ];
 

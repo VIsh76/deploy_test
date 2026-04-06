@@ -38,9 +38,16 @@
         {
           "id": "DEFENDANTS_BOROUGH_CITY",
           "questionText": "Borough / City",
-          "helperText": "e.g. Brooklyn, Manhattan, Queens…",
-          "type": "text",
-          "required": true
+          "helperText": "Select the defendant's borough",
+          "type": "select",
+          "required": true,
+          "options": [
+            { "value": "Manhattan",    "label": "Manhattan" },
+            { "value": "Brooklyn",     "label": "Brooklyn" },
+            { "value": "Bronx",        "label": "Bronx" },
+            { "value": "Queens",       "label": "Queens" },
+            { "value": "Staten Island","label": "Staten Island" }
+          ]
         },
         {
           "id": "DEFENDANTS_ZIP",

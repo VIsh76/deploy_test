@@ -13,9 +13,7 @@ export const Header = () => {
         to="/" 
         className="flex items-center gap-2.5 text-foreground font-black text-lg tracking-tight no-underline"
       >
-        <div className="w-9 h-9 rounded-xl bg-gradient-to-b from-primary to-primary-dark flex items-center justify-center shadow-primary">
-          <span className="text-primary-foreground font-black text-sm">R</span>
-        </div>
+        <img src="/favicon.ico" alt="Recourse" className="w-9 h-9" />
         Recourse
       </Link>
 

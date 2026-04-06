@@ -75,7 +75,7 @@ export const Hero = () => {
 
           {/* Secondary: Skip straight to intake */}
           <Button variant="ctaSecondary" size="lg" asChild>
-            <Link to="/intake/hp-action">
+            <Link to="/start">
               Start my claim
               <ArrowRight className="w-4 h-4" />
             </Link>

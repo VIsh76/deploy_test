@@ -5,38 +5,33 @@ import Questionnaire from "@/components/Questionnaires";
 import { useResolvedTemplate } from "@/components/Questionnaires/resolveTemplate";
 import type { QuestionnaireAnswers, QuestionnaireTemplate } from "@/components/Questionnaires/types";
 import { evaluateHPAction } from "@/hooks/useCaseEvaluation";
-import type { HPActionEvaluation } from "@/hooks/useCaseEvaluation";
+import type { HPActionEvaluation as HPActionEvaluationType } from "@/hooks/useCaseEvaluation";
 import CaseEvaluationResult from "@/components/case-evaluation/CaseEvaluationResult";
 import templateJson from "@/components/Questionnaires/templates/case-evaluation.json";
 
 const rawTemplate = templateJson as unknown as QuestionnaireTemplate;
 
 /**
- * CASE EVALUATION PAGE
+ * HP ACTION EVALUATION PAGE
  *
- * Route: /evaluate
+ * Route: /intake/hp-action/evaluation
  *
  * Flow A — eligible:
  *   Questionnaire → evaluateHPAction() → eligible=true
  *     → navigate("/intake/hp-action", { state: { fromEvaluation: true, evaluation } })
- *     (auto-redirect, no intermediate screen)
  *
  * Flow B — ineligible or weak:
  *   Questionnaire → evaluateHPAction() → eligible=false (or strength=weak)
  *     → show CaseEvaluationResult with reasons + alternatives
- *
- * The caller (Hero) passes ?auto=1 when the user clicked "Evaluate my claim"
- * so the page can show slightly different copy.
  */
-export default function CaseEvaluation() {
+export default function HPActionEvaluation() {
   const navigate = useNavigate();
   const template = useResolvedTemplate(rawTemplate);
-  const [result, setResult] = useState<HPActionEvaluation | null>(null);
+  const [result, setResult] = useState<HPActionEvaluationType | null>(null);
 
   const handleComplete = (answers: QuestionnaireAnswers) => {
     const evaluation = evaluateHPAction(answers);
 
-    // If eligible, go straight to intake — no intermediate screen
     if (evaluation.eligible) {
       navigate("/intake/hp-action", {
         state: { fromEvaluation: true, evaluation },
@@ -44,7 +39,6 @@ export default function CaseEvaluation() {
       return;
     }
 
-    // Ineligible or weak — show result screen
     setResult(evaluation);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -76,7 +70,6 @@ export default function CaseEvaluation() {
       {/* ── Content ──────────────────────────────────────────── */}
       <main className="container max-w-2xl py-8">
 
-        {/* Loading */}
         {!template && !result && (
           <div className="flex items-center justify-center py-24 gap-3 text-muted-foreground">
             <Loader2 className="w-5 h-5 animate-spin" />
@@ -84,7 +77,6 @@ export default function CaseEvaluation() {
           </div>
         )}
 
-        {/* Questionnaire */}
         {template && !result && (
           <>
             <div className="mb-6">
@@ -105,7 +97,6 @@ export default function CaseEvaluation() {
           </>
         )}
 
-        {/* Result — only shown when ineligible */}
         {result && (
           <CaseEvaluationResult
             result={result}

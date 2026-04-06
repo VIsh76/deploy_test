@@ -38,9 +38,25 @@
         {
           "id": "CLAIMENT_BOROUGH_CITY",
           "questionText": "Borough / City",
-          "helperText": "e.g. Brooklyn, Manhattan, Queens…",
+          "helperText": "Select your borough, or choose Other if outside NYC.",
+          "type": "select",
+          "required": true,
+          "options": [
+            { "value": "Manhattan",    "label": "Manhattan" },
+            { "value": "Brooklyn",     "label": "Brooklyn" },
+            { "value": "Bronx",        "label": "Bronx" },
+            { "value": "Queens",       "label": "Queens" },
+            { "value": "Staten Island","label": "Staten Island" },
+            { "value": "other",        "label": "Other" }
+          ]
+        },
+        {
+          "id": "CLAIMENT_BOROUGH_CITY_OTHER",
+          "questionText": "City name",
+          "helperText": "Enter the name of your city.",
           "type": "text",
-          "required": true
+          "required": true,
+          "showWhen": { "fieldId": "CLAIMENT_BOROUGH_CITY", "equals": "other" }
         },
         {
           "id": "CLAIMENT_STATE",

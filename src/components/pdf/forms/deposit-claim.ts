@@ -61,6 +61,16 @@ export const depositClaimForm: PDFFormConfig = {
       const owed = Math.max(deposited - returned, 0);
       return formatUSD(owed);
     },
+    // Borough / City: if "other" was selected, use the free-text field instead
+    CLAIMENT_BOROUGH_CITY: (a: QuestionnaireAnswers) =>
+      a.CLAIMENT_BOROUGH_CITY === "other"
+        ? String(a.CLAIMENT_BOROUGH_CITY_OTHER ?? "")
+        : String(a.CLAIMENT_BOROUGH_CITY ?? ""),
+
+    DEFENDANTS_BOROUGH_CITY: (a: QuestionnaireAnswers) =>
+      a.DEFENDANTS_BOROUGH_CITY === "other"
+        ? String(a.DEFENDANTS_BOROUGH_CITY_OTHER ?? "")
+        : String(a.DEFENDANTS_BOROUGH_CITY ?? ""),
 
     // Deposit-specific checkboxes = true
     CheckBox_deposit: () => true,

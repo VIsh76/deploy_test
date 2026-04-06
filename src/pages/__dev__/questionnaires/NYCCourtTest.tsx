@@ -8,7 +8,7 @@ import type {
   QuestionnaireTemplate,
   ResolvedQuestionnaireTemplate,
 } from "@/components/Questionnaires/types";
-import templateJson from "@/components/Questionnaires/templates/nyc-civil-court.json";
+import templateJson from "@/components/Questionnaires/templates/old/nyc-civil-court.json";
 
 const rawTemplate = templateJson as unknown as QuestionnaireTemplate;
 const STORAGE_KEY = "dev_nyc";

@@ -1,5 +1,5 @@
 import { useNavigate, Link } from "react-router-dom";
-import { ArrowLeft, FileText, Home, Scale, ChevronRight } from "lucide-react";
+import { ArrowLeft, FileText, Home, Scale, ChevronRight, HandCoins } from "lucide-react";
 
 /**
  * Start / Path Selection Page
@@ -126,12 +126,22 @@ const Start = () => {
             onClick={() => handlePathSelect("hp_action")}
           />
 
-          {/* Civil Court — coming soon */}
+          {/* Larger Amount - not considered
           <PathCard
             icon={<Scale className="w-6 h-6 text-muted-foreground" />}
             tag="Money · $10k–$50k"
             title="Larger money dispute"
             description="For claims above the Small Claims limit. Unpaid wages, contract disputes, or other money owed. Civil Court process."
+            onClick={() => handlePathSelect("civil_court")}
+            available={false}
+          />
+          */}
+          {/* Civil Court — coming soon */}
+          <PathCard
+            icon={<HandCoins className="w-6 h-6 text-muted-foreground" />}
+            tag="Money · $10k–$50k"
+            title="Wage Thef money dispute"
+            description="Occurs when employers illegally withhold earned pay or benefits, violating federal minimum wage, overtime, or record-keeping standards, disputed with the Department of Labor"
             onClick={() => handlePathSelect("civil_court")}
             available={false}
           />

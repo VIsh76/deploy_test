@@ -42,7 +42,6 @@ const PlanCard = ({ title, price, priceSuffix, description, features, featured, 
       </Button>
       {featured && (
         <Button variant="ctaSecondary" size="sm" asChild>
-          <a href="#faq">Questions?</a>
         </Button>
       )}
     </div>
@@ -73,8 +72,8 @@ export const Pricing = () => {
           path="screening"
         />
         <PlanCard
-          title="File-ready (≤ $10k or HP)"
-          price="$29.99"
+          title="File-ready (≤ $10k)"
+          price="$79.99"
           priceSuffix="/ claim"
           description="Guided intake + tailored checklist + packet to download and file."
           features={[
@@ -87,7 +86,7 @@ export const Pricing = () => {
         />
         <PlanCard
           title="Civil Court ($10k–$50k)"
-          price="$99"
+          price="$299.99"
           priceSuffix="/ claim"
           description="For larger money disputes. More structure and detailed steps."
           features={[
