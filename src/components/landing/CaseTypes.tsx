@@ -46,7 +46,7 @@ export const CaseTypes = () => {
           Choose the path that matches your situation. We'll guide you through the right process.
         </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <CaseCard
             tag="Money • ≤ $10k"
             title="Security deposit"
@@ -58,12 +58,6 @@ export const CaseTypes = () => {
             title="No heat / mold / leaks (HP Action)"
             description="For repairs and unsafe conditions. Build a conditions packet for NYC Housing Court."
             path="hp_action"
-          />
-          <CaseCard
-            tag="Money • $10k–$50k"
-            title="Larger disputes"
-            description="For money claims above small claims limits. Prepare a Civil Court-ready packet."
-            path="civil_court"
           />
         </div>
       </div>

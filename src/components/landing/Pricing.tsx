@@ -58,7 +58,7 @@ export const Pricing = () => {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl mx-auto">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-2xl mx-auto">
         <PlanCard
           title="Screening"
           price="$0"
@@ -83,18 +83,6 @@ export const Pricing = () => {
           ]}
           featured
           path="file_ready"
-        />
-        <PlanCard
-          title="Civil Court ($10k–$50k)"
-          price="$299.99"
-          priceSuffix="/ claim"
-          description="For larger money disputes. More structure and detailed steps."
-          features={[
-            "Stronger intake + evidence org",
-            "Civil Court-ready packet",
-            "Detailed process guidance",
-          ]}
-          path="civil"
         />
       </div>
 
