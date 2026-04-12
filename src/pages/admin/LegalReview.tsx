@@ -5,9 +5,9 @@ import {
   RefreshCw, Flag, Info,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { getAllLegalLogiques } from "@/legal/registry";
-import type { LegalLogique } from "@/legal/LegalLogique";
-import { STALE_DAYS } from "@/legal/LegalLogique";
+import { getAllLegalLogiques } from "@/legal/logique/registry";
+import type { LegalLogique } from "@/legal/logique/LegalLogique";
+import { STALE_DAYS } from "@/legal/logique/LegalLogique";
 
 /**
  * LEGAL REVIEW — ADMIN UI

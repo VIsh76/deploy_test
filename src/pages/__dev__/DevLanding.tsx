@@ -14,9 +14,9 @@ import {
 
 // ─── Route registry ───────────────────────────────────────────────────────────
 
-import DepositTest from "./questionnaires/Deposit";
-import NYCTest from "./questionnaires/NYCCourtTest.tsx";
+import DepositTest      from "./questionnaires/Deposit";
 import AnswersReviewPage from "@/components/pdf/AnswersReviewPage";
+import StorageManager    from "./StorageManager";
 
 //const form = pdfDoc.getForm();
 // console.log(form.getFields().map(f => f.getName()));
@@ -27,8 +27,8 @@ export default function DevLanding() {
     <Routes>
       <Route path="/" element={<DevHub />} />  {/* the hub grid you already have */}
       <Route path="questionnaires/deposit" element={<DepositTest />} />
-      <Route path="questionnaires/nyc_court" element={<NYCTest />} />
       <Route path="questionnaires/answers-review" element={<AnswersReviewPage />} />
+      <Route path="storage" element={<StorageManager />} />
     </Routes>
   );
 }
@@ -53,9 +53,9 @@ const ROUTES = [
     color: "text-emerald-400",
     bg: "bg-emerald-500/10 border-emerald-500/20",
     items: [
-      { label: "Questionnaire — Security Deposit", path: "questionnaires/deposit", desc: "Template-driven engine", status: "new" },
-      { label: "Questionnaire — NYC court",        path: "questionnaires/nyc_court",        desc: "Template-driven engine", status: "new" },
-      { label: "Questionnaire — Review",        path: "questionnaires/answers-review",        desc: "Template-driven engine", status: "new" },
+      { label: "Questionnaire — Security Deposit", path: "questionnaires/deposit",       desc: "Template-driven engine",          status: "new" },
+      { label: "Questionnaire — Review",           path: "questionnaires/answers-review", desc: "Template-driven engine",          status: "new" },
+      { label: "localStorage Manager",             path: "storage",                       desc: "Inspect, clear keys & values",   status: "new" },
     ],
   },
   {

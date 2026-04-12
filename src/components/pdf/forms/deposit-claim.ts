@@ -73,7 +73,7 @@ export const depositClaimForm: PDFFormConfig = {
         : String(a.DEFENDANTS_BOROUGH_CITY ?? ""),
 
     // Deposit-specific checkboxes = true
-    CheckBox_deposit: () => true,
+    // CheckBox_deposit: () => true,
     CheckBox_security: () => true,
 
     // All other checkboxes explicitly = false

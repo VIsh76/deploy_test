@@ -1,0 +1,110 @@
+[
+  {
+    "state": "NY",
+    "case_type": "small_claim",
+    "start_legal_event": "incident",
+    "end_legal_event": "filing",
+    "strict": true,
+    "days": null,
+    "weeks": null,
+    "months": null,
+    "years": 6,
+    "description": "Statute of limitations for small claims in NY: claimant must file within 6 years of the incident."
+  },
+  {
+    "state": "NY",
+    "case_type": "small_claim",
+    "start_legal_event": "filing",
+    "end_legal_event": "serving_notice",
+    "strict": true,
+    "days": null,
+    "weeks": null,
+    "months": 4,
+    "years": null,
+    "description": "If the notice of claim cannot be served on the defendant within 4 months after filing, the claim will be dismissed. A small claims case will not proceed to trial until the defendant has been served."
+  },
+  {
+    "state": "NY",
+    "case_type": "small_claim",
+    "start_legal_event": "serving_notice",
+    "end_legal_event": "hearing",
+    "strict": false,
+    "days": 35,
+    "weeks": null,
+    "months": null,
+    "years": null,
+    "description": "Hearing often happens "
+  },
+  {
+    "state": "NY",
+    "case_type": "small_claim",
+    "start_legal_event": "judgement",
+    "end_legal_event": "defandant_appeal",
+    "strict": true,
+    "days": 30,
+    "weeks": null,
+    "months": null,
+    "years": null,
+    "description": "Losing party has 30 days to pay after judgment is issued"
+  },
+  {
+    "state": "NY",
+    "case_type": "small_claim",
+    "start_legal_event": "judgement",
+    "end_legal_event": "judgement_validity",
+    "strict": true,
+    "days": false,
+    "weeks": null,
+    "months": null,
+    "years": 20,
+    "description": "The judgement is valid until this date "
+  },
+  {
+    "state": "NY",
+    "case_type": "small_claim",
+    "start_legal_event": "judgement_notice",
+    "end_legal_event": "debtor_pays",
+    "strict": true,
+    "days": 30,
+    "weeks": null,
+    "months": null,
+    "years": null,
+    "description": "The Debtor has to pay you before this date or you can and will force payment"
+  },
+  {
+    "state": "NY",
+    "case_type": "small_claim",
+    "start_legal_event": "debtor_pays",
+    "end_legal_event": "file_satisfaction",
+    "strict": false,
+    "days": false,
+    "weeks": null,
+    "months": 1,
+    "years": null,
+    "description": "You need to file a satisfaction judgement. Failure to do so can have legal consequences."
+  },
+  {
+    "state": "NY",
+    "case_type": "small_claim",
+    "start_legal_event": "serving_subpoena",
+    "end_legal_event": "serving_subpoena_bank",
+    "strict": true,
+    "days": 7,
+    "weeks": null,
+    "months": null,
+    "years": null,
+    "description": "The debtor has 7 days to respond to the Information Subpoena with their bank account information. If they do not respond, they are in contempt of court."
+  },
+  {
+    "state": "NY",
+    "case_type": "small_claim",
+    "start_legal_event": "serving_subpoena_bank",
+    "end_legal_event": "file_satisfaction",
+    "strict": false,
+    "days": 7,
+    "weeks": null,
+    "months": null,
+    "years": null,
+    "description": "The bank has 7 days to respond to the Information Subpoena with account information."
+  }
+]

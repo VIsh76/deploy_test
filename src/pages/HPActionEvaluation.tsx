@@ -7,7 +7,7 @@ import type { QuestionnaireAnswers, QuestionnaireTemplate } from "@/components/Q
 import { evaluateHPAction } from "@/hooks/useCaseEvaluation";
 import type { HPActionEvaluation as HPActionEvaluationType } from "@/hooks/useCaseEvaluation";
 import CaseEvaluationResult from "@/components/case-evaluation/CaseEvaluationResult";
-import templateJson from "@/components/Questionnaires/templates/case-evaluation.json";
+import templateJson from "@/data/questionnaires/case-evaluation.json";
 
 const rawTemplate = templateJson as unknown as QuestionnaireTemplate;
 

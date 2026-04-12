@@ -8,7 +8,7 @@ import type {
   QuestionnaireTemplate,
   ResolvedQuestionnaireTemplate,
 } from "@/components/Questionnaires/types";
-import templateJson from "@/components/Questionnaires/templates/hp-action.json";
+import templateJson from "@/data/questionnaires/hp-action.json";
 
 const rawTemplate = templateJson as unknown as QuestionnaireTemplate;
 const STORAGE_KEY = "dev_security_deposit_test";

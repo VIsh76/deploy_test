@@ -5,9 +5,11 @@ import Questionnaire from "@/components/Questionnaires";
 import { useResolvedTemplate } from "@/components/Questionnaires/resolveTemplate";
 import type { QuestionnaireAnswers, QuestionnaireTemplate } from "@/components/Questionnaires/types";
 import type { HPActionEvaluation } from "@/hooks/useCaseEvaluation";
+import { createTimeline, saveTimeline, loadTimeline, clearTimeline } from "@/components/legaltypes/timeline";
+import type { CaseTypeId } from "@/components/legaltypes/case-type";
 
-import securityDepositJson from "@/components/Questionnaires/templates/hp-action.json";
-import depositClaimJson    from "@/components/Questionnaires/templates/deposit-claim.json";
+import securityDepositJson from "@/data/questionnaires/hp-action.json";
+import depositClaimJson    from "@/data/questionnaires/deposit-claim.json";
 
 // ── Registry ────────────────────────────────────────────────────────────────
 
@@ -15,6 +17,7 @@ interface IntakeConfig {
   template:   QuestionnaireTemplate;
   storageKey: string;
   templateId: string;
+  caseType:   CaseTypeId;
   badge:      string;
   backTo:     string;
 }
@@ -24,6 +27,7 @@ const INTAKE_CONFIGS: Record<string, IntakeConfig> = {
     template:   securityDepositJson as unknown as QuestionnaireTemplate,
     storageKey: "recourse_intake_hp_action",
     templateId: "hp_action",
+    caseType:   "housing",
     badge:      "HP Action",
     backTo:     "/evaluate",
   },
@@ -31,6 +35,7 @@ const INTAKE_CONFIGS: Record<string, IntakeConfig> = {
     template:   depositClaimJson as unknown as QuestionnaireTemplate,
     storageKey: "recourse_deposit_draft",
     templateId: "deposit_claim",
+    caseType:   "small_claim",
     badge:      "Security Deposit",
     backTo:     "/start",
   },
@@ -81,6 +86,8 @@ export default function Intake() {
   const banner       = evalResult ? STRENGTH_BANNER[evalResult.strength] : null;
 
   const handleComplete = (answers: QuestionnaireAnswers) => {
+    if (loadTimeline()) clearTimeline();
+    saveTimeline(createTimeline(answers, config.caseType));
     navigate(`/intake/${claimType}/summary`, {
       state: { answers, templateId: config.templateId },
     });

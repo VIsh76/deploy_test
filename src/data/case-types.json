@@ -1,0 +1,17 @@
+[
+  {
+    "id": "small_claim",
+    "label": "Small Claims",
+    "interest_rate": 0.09
+  },
+  {
+    "id": "civil",
+    "label": "Civil",
+    "interest_rate": 0.09
+  },
+  {
+    "id": "housing",
+    "label": "Housing",
+    "interest_rate": 0.09
+  }
+]

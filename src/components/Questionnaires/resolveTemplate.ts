@@ -19,7 +19,7 @@ import type {
    *    const resolved = await resolveTemplate(template);
    *
    *    The resolver uses dynamic import() to load shared JSON files from
-   *    src/components/Questionnaires/templates/shared/<ref>.json
+   *    src/data/questionnaires/shared/<ref>.json
    *
    * 2. Sync with pre-loaded shared templates (for testing / SSR):
    *
@@ -30,7 +30,7 @@ import type {
    *
    * $ref resolution rules:
    *   - "$ref": "shared/claimant"
-   *       → loads templates/shared/claimant.json
+   *       → loads src/data/questionnaires/shared/claimant.json
    *       → expects the file to export an array of QuestionnaireStep
    *       → inlines all its steps at that position
    *   - Optional label/description overrides on the $ref are applied
@@ -131,7 +131,7 @@ import type {
       const name = parts[1];
   
       // Dynamic import — Vite resolves this at build time
-      const module = await import(`./templates/shared/${name}.json`);
+      const module = await import(`../../data/questionnaires/shared/${name}.json`);
       const data: SharedStepTemplate = module.default ?? module;
   
       if (!Array.isArray(data)) {

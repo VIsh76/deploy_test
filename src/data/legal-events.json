@@ -1,0 +1,107 @@
+[
+  {
+    "id": "START",
+    "label": "Case Start",
+    "description": "The beginning of the legal process; the date from which statutory deadlines are calculated.",
+    "system_only": true,
+    "source": ""
+  },
+  {
+    "id": "incident",
+    "label": "Incident",
+    "description": "The date the incident occurred — e.g., the day the deposit was due to be returned. Statute of limitations runs from this date.",
+    "system_only": false,
+    "source": ""
+  },
+  {
+    "id": "filing",
+    "label": "Filing",
+    "description": "Submission of the initial claim or petition to the court clerk.",
+    "system_only": false,
+    "source": ""
+  },
+  {
+    "id": "serving_notice",
+    "label": "Serving Notice",
+    "description": "Delivery of legal documents to the opposing party, formally notifying them of the claim.",
+    "system_only": false,
+    "source": ""
+  },
+  {
+    "id": "hearing",
+    "label": "Hearing",
+    "description": "The scheduled court hearing date where both parties present their case to the judge.",
+    "system_only": false,
+    "source": ""
+  },
+  {
+    "id": "judgement",
+    "label": "Judgment",
+    "description": "The date the court issues its judgment. Deadlines for appeal and payment are calculated from this date.",
+    "system_only": false,
+    "source": ""
+  },
+  {
+    "id": "judgement_notice",
+    "label": "Notice of Judgment",
+    "description": "The date the losing party is formally notified of the judgment. The 30-day voluntary payment window starts here.",
+    "system_only": false,
+    "source": ""
+  },
+  {
+    "id": "defandant_appeal",
+    "label": "Defendant Appeal Deadline",
+    "description": "The deadline by which the defendant must file a Notice of Appeal (30 days after judgment).",
+    "system_only": false,
+    "source": ""
+  },
+  {
+    "id": "claimant_appeal",
+    "label": "Claimant Appeal Deadline",
+    "description": "The deadline by which the claimant must file a Notice of Appeal if they lost (30 days after judgment).",
+    "system_only": false,
+    "source": ""
+  },
+  {
+    "id": "judgement_validity",
+    "label": "Judgment Validity Expiry",
+    "description": "The date after which the judgment can no longer be enforced (20 years after issuance in NY).",
+    "system_only": false,
+    "source": ""
+  },
+  {
+    "id": "debtor_pays",
+    "label": "Debtor Pays",
+    "description": "The date the debtor voluntarily pays the judgment amount. Filing a satisfaction of judgment is required within ~1 month.",
+    "system_only": false,
+    "source": ""
+  },
+  {
+    "id": "file_satisfaction",
+    "label": "File Satisfaction of Judgment",
+    "description": "Deadline to file a satisfaction of judgment with the court after the debtor has paid. Failure to file can have legal consequences.",
+    "system_only": false,
+    "source": ""
+  },
+  {
+    "id": "serving_subpoena",
+    "label": "Information Subpoena Served (Debtor)",
+    "description": "The date the Information Subpoena was served on the debtor. The debtor has 7 days to respond with their bank account information.",
+    "system_only": false,
+    "source": ""
+  },
+  {
+    "id": "serving_subpoena_bank",
+    "label": "Information Subpoena Served (Bank)",
+    "description": "The date the Information Subpoena was served on the debtor's bank. The bank has 7 days to respond with account information.",
+    "system_only": false,
+    "source": ""
+  },
+  {
+    "id": "END",
+    "label": "Case End",
+    "description": "The conclusion of the legal process; no further events are expected after this point.",
+    "system_only": true,
+    "source": ""
+  }
+]

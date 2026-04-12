@@ -32,10 +32,13 @@ interface Props {
 const QuestionDate = ({ field, value, onChange, error }: Props) => {
   const isApproximateType = field.type === "date_approximate";
 
-  // Normalise value into working state
-  const dateValue: Date | undefined =
-    value instanceof Date ? value :
-    (value as ApproximateDate)?.date;
+  // Normalise value into working state.
+  // When hydrated from localStorage, dates arrive as ISO strings — parse them back.
+  const dateValue: Date | undefined = (() => {
+    if (value instanceof Date) return value;
+    if (typeof value === "string" && value) return new Date(value);
+    return (value as ApproximateDate)?.date;
+  })();
 
   const isApproximate = isApproximateType
     ? (value as ApproximateDate)?.isApproximate ?? false

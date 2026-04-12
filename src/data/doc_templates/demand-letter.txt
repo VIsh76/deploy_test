@@ -1,0 +1,37 @@
+${TODAY_DATE}
+
+${CLAIMANT_FULL_NAME} 
+${CLAIMENT_ADDRESS}
+${CLAIMENT_BOROUGH_CITY}, ${CLAIMENT_STATE} ${CLAIMENT_ZIP}
+${Claimant_Phone_No}
+${Claimant_EMAIL}
+
+
+${DEFENDANT_FULL_NAME}
+${DEFENDANTS_ADDRESS}
+${DEFENDANTS_BOROUGH_CITY}, NY ${DEFENDANTS_ZIP}
+
+
+Re: Formal Demand for Return of Security Deposit — ${AMOUNT_OWED} Owed
+
+Dear ${DEFENDANT_FULL_NAME},
+
+I am writing to formally demand the return of my security deposit in the amount of ${AMOUNT_OWED}, which remains unpaid following my move-out on ${Date_of_Occurrence_or_Transaction}.
+
+Under New York Real Property Law § 7-108, a landlord is required to return a tenant's security deposit, or the balance thereof, within fourteen (14) days after the tenant has vacated the premises. The landlord must also provide an itemized written statement explaining any deductions. You have failed to comply with these requirements.
+
+The original security deposit paid was ${deposit_amount}. Of that amount, ${amount_returned} has been returned to me, leaving a balance of ${AMOUNT_OWED} still owed.
+
+I hereby demand full payment of ${AMOUNT_OWED} within fourteen (14) days of the date of this letter.
+
+If I do not receive payment in full by that date, I intend to file a claim in New York City Small Claims Court without further notice to recover the full amount owed, together with interest at 9% per year from the date of judgment and all applicable court costs. New York law also provides for statutory damages where a landlord willfully withholds a deposit.
+
+Please send payment — by check payable to ${CLAIMANT_FULL_NAME}, or by another method mutually agreed upon — to the address listed above. If you wish to discuss this matter before taking legal action, you may reach me at the phone number or email address shown above.
+
+Sincerely,
+
+
+
+${CLAIMANT_FULL_NAME}
+${CLAIMENT_ADDRESS}
+${CLAIMENT_BOROUGH_CITY}, ${CLAIMENT_STATE} ${CLAIMENT_ZIP}

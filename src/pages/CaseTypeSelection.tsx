@@ -119,11 +119,12 @@ const Start = () => {
 
           {/* HP Action — live */}
           <PathCard
-            icon={<Home className="w-6 h-6 text-primary" />}
+            icon={<Home className="w-6 h-6 text-muted-foreground" />}
             tag="Repairs · Conditions"
             title="Unsafe or unlivable conditions (HP Action)"
             description="No heat, mold, leaks, lead paint, or other code violations. Request an HPD inspection and prepare for Housing Court."
             onClick={() => handlePathSelect("hp_action")}
+            available={false}
           />
 
           {/* Larger Amount - not considered
@@ -140,7 +141,7 @@ const Start = () => {
           <PathCard
             icon={<HandCoins className="w-6 h-6 text-muted-foreground" />}
             tag="Money · $10k–$50k"
-            title="Wage Thef money dispute"
+            title="Wage Theft money dispute"
             description="Occurs when employers illegally withhold earned pay or benefits, violating federal minimum wage, overtime, or record-keeping standards, disputed with the Department of Labor"
             onClick={() => handlePathSelect("civil_court")}
             available={false}

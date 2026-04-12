@@ -1,0 +1,23 @@
+[
+  {
+    "state": "NY",
+    "case_type": "small_claim",
+    "min_claim_amount": 0.01,
+    "max_claim_amount": 1000,
+    "filing_fee": 15
+  },
+  {
+    "state": "NY",
+    "case_type": "small_claim",
+    "min_claim_amount": 1000.01,
+    "max_claim_amount": 10000,
+    "filing_fee": 20
+  },
+  {
+    "state": "NY",
+    "case_type": "civil",
+    "min_claim_amount": 0.01,
+    "max_claim_amount": null,
+    "filing_fee": 45
+  }
+]

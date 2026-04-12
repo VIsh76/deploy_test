@@ -11,6 +11,9 @@ import CaseEvaluation   from "./pages/CaseEvaluation";
 import Intake           from "./pages/Intake";
 import SummaryPage      from "./pages/SummaryPage";
 import LegalProcessPage from "./pages/LegalProcessPage";
+import MyTimelinePage   from "./pages/MyTimelinePage";
+import GetMyMoneyPage    from "./pages/GetMyMoneyPage";
+import MyDocumentsPage  from "./pages/MyDocumentsPage";
 import NotFound         from "./pages/NotFound";
 
 // PDF / review
@@ -45,6 +48,9 @@ const App = () => (
           <Route path="/intake/:claimType"                  element={<Intake />} />
           <Route path="/intake/:claimType/summary"          element={<SummaryPage />} />
           <Route path="/intake/:claimType/legal-process"    element={<LegalProcessPage />} />
+          <Route path="/intake/:claimType/timeline"          element={<MyTimelinePage />} />
+          <Route path="/intake/:claimType/getmymoney"        element={<GetMyMoneyPage />} />
+          <Route path="/intake/:claimType/documents"         element={<MyDocumentsPage />} />
 
           {/* ── PDF generation (dev / direct) ─────────────────── */}
           <Route path="/pdf/:templateId" element={<PDFViewerPage />} />

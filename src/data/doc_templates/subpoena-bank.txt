@@ -1,0 +1,67 @@
+INFORMATION SUBPOENA
+(CPLR § 5224)
+
+Court: New York City Civil Court, Small Claims Part — ${COURT_BOROUGH}
+Index No.: ${DOCKET_NUMBER}
+
+---------------------------------------------------------------------
+
+JUDGMENT CREDITOR:
+${CLAIMANT_FULL_NAME}
+${CLAIMENT_ADDRESS}
+${CLAIMENT_BOROUGH_CITY}, ${CLAIMENT_STATE} ${CLAIMENT_ZIP}
+
+JUDGMENT DEBTOR:
+${DEFENDANT_FULL_NAME}
+${DEFENDANTS_ADDRESS}
+${DEFENDANTS_BOROUGH_CITY}, NY ${DEFENDANTS_ZIP}
+
+---------------------------------------------------------------------
+
+TO: ${BANK_NAME}
+    ${BANK_ADDRESS}
+    ${BANK_BOROUGH_CITY}, NY ${BANK_ZIP}
+
+    Attention: Legal / Subpoena Compliance Department
+
+GREETINGS:
+
+WHEREAS, a judgment was entered in the above-entitled action in the amount of ${AMOUNT_OWED} in favor of the Judgment Creditor and against the Judgment Debtor named above;
+
+YOU ARE HEREBY COMMANDED, pursuant to CPLR § 5224, to answer in writing under oath the questions set forth below and to return your written, sworn answers to the Judgment Creditor within SEVEN (7) DAYS after service of this subpoena:
+
+QUESTIONS:
+
+1. Does the Judgment Debtor, ${DEFENDANT_FULL_NAME} (address: ${DEFENDANTS_ADDRESS}, ${DEFENDANTS_BOROUGH_CITY}, NY ${DEFENDANTS_ZIP}), currently maintain, or have maintained within the past three (3) years, any account(s) at your institution? Please include all checking, savings, money market, certificate of deposit, or other deposit accounts.
+
+2. For each such account, please provide: (a) the account number; (b) the account type; (c) the current balance as of the date of this subpoena; and (d) the name(s) of all persons authorized to withdraw funds.
+
+3. State whether there are any holds, liens, or encumbrances on any such account(s), and if so, provide details.
+
+---------------------------------------------------------------------
+
+NOTICE: Failure to comply with this Information Subpoena within seven (7) days of service may be punishable as a contempt of court under CPLR § 5251, which may result in fines and/or imprisonment.
+
+---------------------------------------------------------------------
+
+Issued by:
+
+${CLAIMANT_FULL_NAME}
+Judgment Creditor (Pro Se)
+${CLAIMENT_ADDRESS}
+${CLAIMENT_BOROUGH_CITY}, ${CLAIMENT_STATE} ${CLAIMENT_ZIP}
+${Claimant_Phone_No}
+${Claimant_EMAIL}
+
+Date Issued: ${TODAY_DATE}
+
+---------------------------------------------------------------------
+
+CERTIFICATION OF SERVICE (to be completed by server)
+
+I certify that on _________________, I served a copy of this Information Subpoena on ${BANK_NAME} by:
+
+[ ] Personal delivery at the branch listed above
+[ ] Certified mail, return receipt requested
+
+Server's Signature: _________________________   Date: _______________

@@ -1,5 +1,5 @@
 import { useLocation, useNavigate, useParams, Link } from "react-router-dom";
-import { ArrowLeft, Scale } from "lucide-react";
+import { ArrowLeft, Scale, CalendarClock, Banknote, FolderOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import LegalProcess from "@/components/legal-process/LegalProcess";
 import type { QuestionnaireAnswers } from "@/components/Questionnaires/types";
@@ -30,7 +30,7 @@ export default function LegalProcessPage() {
 
   return (
     <div className="min-h-screen bg-background pb-16">
-
+     {/* ── Header ──────────────────────────────────────────────────────── */}
       <header className="border-b border-border bg-card/80 backdrop-blur-sm sticky top-0 z-50">
         <div className="container max-w-3xl py-4 flex items-center justify-between">
           <button
@@ -40,10 +40,36 @@ export default function LegalProcessPage() {
             <ArrowLeft className="w-4 h-4" />
             Back to summary
           </button>
-          <div className="flex items-center gap-2">
-            <Scale className="w-4 h-4 text-primary" />
-            <span className="text-sm font-bold text-foreground">Legal Process</span>
-          </div>
+          <nav className="flex items-center gap-1">
+            <span className="inline-flex items-center gap-1.5 text-sm font-bold text-foreground px-2">
+              <Scale className="w-4 h-4 text-primary" />
+              Legal Process
+            </span>
+            <span className="text-muted-foreground/40">|</span>
+            <button
+              onClick={() => navigate(`/intake/${claimType}/timeline`, { state })}
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors px-2"
+            >
+              <CalendarClock className="w-4 h-4" />
+              My Timeline
+            </button>
+            <span className="text-muted-foreground/40">|</span>
+            <button
+              onClick={() => navigate(`/intake/${claimType}/getmymoney`, { state })}
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors px-2"
+            >
+              <Banknote className="w-4 h-4" />
+              Get My Money
+            </button>
+            <span className="text-muted-foreground/40">|</span>
+            <button
+              onClick={() => navigate(`/intake/${claimType}/documents`, { state })}
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors px-2"
+            >
+              <FolderOpen className="w-4 h-4" />
+              My Documents
+            </button>
+          </nav>
         </div>
       </header>
 

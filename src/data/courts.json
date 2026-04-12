@@ -1,0 +1,138 @@
+[
+  {
+    "id": "bronx-civil",
+    "name": "Bronx County — Civil",
+    "county": "Bronx",
+    "borough": "Bronx",
+    "address": "851 Grand Concourse, Bronx, NY 10451",
+    "types": ["civil", "small_claims"],
+    "phones": {
+      "general_information": "646-386-5700",
+      "clerk_of_county": "718-618-2500",
+      "civil_court_clerk": "718-618-2563",
+      "special_term_motions": "718-618-2566",
+      "small_claims_clerk": "718-618-2517"
+    },
+    "website": "https://ww2.nycourts.gov/courts/nyc/smallclaims/adminbronxhsg.shtml",
+    "source": "https://ww2.nycourts.gov/courts/nyc/smallclaims/addresses.shtml"
+  },
+  {
+    "id": "bronx-housing",
+    "name": "Bronx County — Housing",
+    "county": "Bronx",
+    "borough": "Bronx",
+    "address": "1118 Grand Concourse, Bronx, NY 10456",
+    "types": ["housing", "landlord_tenant"],
+    "phones": {
+      "general_information": "646-386-5750",
+      "clerk_of_county": "718-466-3000",
+      "landlord_tenant_clerk": "718-466-3025"
+    },
+    "website":"https://ww2.nycourts.gov/courts/nyc/smallclaims/adminbronxhsg.shtml",
+    "source": "https://ww2.nycourts.gov/courts/nyc/smallclaims/addresses.shtml"
+  },
+  {
+    "id": "harlem-community-justice-center",
+    "name": "Harlem Community Justice Center",
+    "county": "New York",
+    "borough": "Manhattan",
+    "address": "170 East 121st Street, New York, NY 10035",
+    "types": ["housing", "landlord_tenant", "civil", "small_claims"],
+    "phones": {
+      "general_information_landlord_tenant": "646-386-5750",
+      "general_information_civil_small_claims": "646-386-5700",
+      "small_claims_clerk": "212-360-4113",
+      "landlord_tenant_clerk": "212-360-4113"
+    },
+    "source": "https://ww2.nycourts.gov/courts/nyc/smallclaims/addresses.shtml"
+  },
+  {
+    "id": "kings-county",
+    "name": "Kings County",
+    "county": "Kings",
+    "borough": "Brooklyn",
+    "address": "141 Livingston Street, Brooklyn, NY 11201",
+    "types": ["civil", "small_claims", "housing", "landlord_tenant"],
+    "phones": {
+      "general_information_civil_small_claims": "646-386-5700",
+      "general_information_landlord_tenant": "646-386-5750",
+      "clerk_of_county": "347-404-9133",
+      "civil_court_clerk": "347-404-9123",
+      "special_term_motions": "347-404-9030",
+      "landlord_tenant_clerk": "347-404-9201",
+      "small_claims_clerk": "347-404-9021"
+    },
+    "website":"https://ww2.nycourts.gov/courts/nyc/smallclaims/adminkingsciv.shtml",
+    "source": "https://ww2.nycourts.gov/courts/nyc/smallclaims/addresses.shtml"
+  },
+  {
+    "id": "new-york-county",
+    "name": "New York County",
+    "county": "New York",
+    "borough": "Manhattan",
+    "address": "111 Centre Street, New York, NY 10013",
+    "types": ["civil", "small_claims", "housing", "landlord_tenant"],
+    "phones": {
+      "general_information_civil_small_claims": "646-386-5700",
+      "general_information_landlord_tenant": "646-386-5750",
+      "clerk_of_county": "646-386-5730",
+      "civil_court_clerk": "646-386-5600",
+      "special_term_motions": "646-386-5603",
+      "landlord_tenant_clerk": "646-386-5500",
+      "small_claims_clerk": "646-386-5484"
+    },
+    "website": "https://ww2.nycourts.gov/courts/nyc/smallclaims/adminnewyorkhsg.shtml",
+    "source": "https://ww2.nycourts.gov/courts/nyc/smallclaims/addresses.shtml"
+  },
+  {
+    "id": "queens-county",
+    "name": "Queens County",
+    "county": "Queens",
+    "borough": "Queens",
+    "address": "89-17 Sutphin Boulevard, Jamaica, NY 11435",
+    "types": ["civil", "small_claims", "housing", "landlord_tenant"],
+    "phones": {
+      "general_information_civil_small_claims": "646-386-5700",
+      "general_information_landlord_tenant": "646-386-5750",
+      "clerk_of_county": "718-262-7300",
+      "civil_court_clerk": "718-262-7138",
+      "special_term_motions": "718-262-7180",
+      "landlord_tenant_clerk": "718-262-7145",
+      "small_claims_clerk": ["718-262-7123", "718-262-7122"]
+    },
+    "website": "https://ww2.nycourts.gov/courts/nyc/smallclaims/adminqueenshsg.shtml",
+    "source": "https://ww2.nycourts.gov/courts/nyc/smallclaims/addresses.shtml"
+  },
+  {
+    "id": "redhook-community-court",
+    "name": "Redhook Community Court",
+    "county": "Kings",
+    "borough": "Brooklyn",
+    "address": "88 Visitation Place, Brooklyn, NY 11231",
+    "types": ["housing", "landlord_tenant"],
+    "phones": {
+      "general_information_landlord_tenant": "646-386-5750",
+      "landlord_tenant_clerk": "718-923-8270"
+    },
+    "website": "https://ww2.nycourts.gov/courts/nyc/smallclaims/adminrichmond.shtml",
+    "source": "https://ww2.nycourts.gov/courts/nyc/smallclaims/addresses.shtml"
+  },
+  {
+    "id": "richmond-county",
+    "name": "Richmond County",
+    "county": "Richmond",
+    "borough": "Staten Island",
+    "address": "927 Castleton Avenue, Staten Island, NY 10310",
+    "types": ["civil", "small_claims", "housing", "landlord_tenant"],
+    "phones": {
+      "general_information_civil_small_claims": "646-386-5700",
+      "general_information_landlord_tenant": "646-386-5750",
+      "clerk_of_county": "718-675-8458",
+      "civil_court_clerk": "718-675-8455",
+      "landlord_tenant_clerk": "718-675-8452",
+      "small_claims_clerk": "718-675-8460"
+    },
+    "website": "https://ww2.nycourts.gov/courts/nyc/smallclaims/adminrichmond.shtml",
+    "source": "https://ww2.nycourts.gov/courts/nyc/smallclaims/addresses.shtml"
+  }
+]

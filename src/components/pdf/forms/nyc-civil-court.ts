@@ -56,7 +56,7 @@ export const nycCivilCourtForm: PDFFormConfig = {
   pdfFile:    "NYC_civilcourt.pdf",
 
   overrides: {
-    TODAYS_DATE: () => format(new Date(), "MM/dd/yyyy"),
+    // Today is when you give it to the agent; TODAYS_DATE: () => format(new Date(), "MM/dd/yyyy"),
 
     Place_of_occurrence_if_Auto_Accident: (a) =>
       a.is_auto_accident === "true" || a.is_auto_accident === true

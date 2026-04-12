@@ -10,7 +10,7 @@ import CaseEvaluationResult from "@/components/case-evaluation/CaseEvaluationRes
 import ProcessingLoader from "@/components/utils/ProcessingLoader";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, FileText } from "lucide-react";
-import templateJson from "@/components/Questionnaires/templates/case-evaluation.json";
+import templateJson from "@/data/questionnaires/case-evaluation.json";
 
 const rawTemplate = templateJson as unknown as QuestionnaireTemplate;
 
