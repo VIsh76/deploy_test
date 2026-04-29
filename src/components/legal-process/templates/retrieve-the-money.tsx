@@ -113,9 +113,9 @@ export const retrieveTheMoneyProcess: LegalProcessTemplate = {
               title: "Verify you received the full amount",
               body:  "Confirm the payment covers the original judgment plus 9% annual interest accrued since the judgment date.",
             },
-            AskDate("debtor-pays-date", "When did you receive payment?", "debtor_pays",
-              "Record the payment date in your timeline."),
           ],
+          afterAllTicks: AskDate("debtor-pays-date", "When did you receive payment?", "debtor_pays",
+            "Record the payment date in your timeline."),
         },
 
         // NO — advance to enforcement

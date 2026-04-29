@@ -141,6 +141,19 @@ export interface QuestionField {
   max?: number;
   placeholder?: string;
   /**
+   * date / date_approximate fields only.
+   * ISO date strings (YYYY-MM-DD) constraining the selectable range.
+   * Dates outside the range are greyed out and unselectable.
+   * The calendar also won't let the user navigate outside the range.
+   *
+   * Special values:
+   *   "today" — resolved at render time to the current date.
+   *
+   * Example: { minDate: "2020-01-01", maxDate: "today" }
+   */
+  minDate?: string;
+  maxDate?: string;
+  /**
    * file_upload fields only.
    * MIME type filter passed to <input accept="...">.
    * Example: "application/pdf,image/*"

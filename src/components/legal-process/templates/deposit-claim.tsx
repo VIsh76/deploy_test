@@ -63,8 +63,7 @@ export const depositClaimProcess: LegalProcessTemplate = {
 
             const intro = courts.length === 1
               ? `File at:`
-              : `You may file at any of these courthouses in ${rawBorough}:`;
-
+              : `You may file at any of these courthouses:`;
             return (
               <div className="space-y-3">
                 <p>{intro}</p>

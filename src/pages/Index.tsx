@@ -2,7 +2,6 @@ import { Header } from "@/components/landing/Header";
 import { Hero } from "@/components/landing/Hero";
 import { CaseTypes } from "@/components/landing/CaseTypes";
 import { HowItWorks } from "@/components/landing/HowItWorks";
-import { Pricing } from "@/components/landing/Pricing";
 import { FAQ } from "@/components/landing/FAQ";
 import { Footer } from "@/components/landing/Footer";
 import { MobileCTA } from "@/components/landing/MobileCTA";
@@ -27,7 +26,6 @@ const Index = () => {
         <Hero />
         <CaseTypes />
         <HowItWorks />
-        <Pricing />
         <FAQ />
         <Footer />
       </div>

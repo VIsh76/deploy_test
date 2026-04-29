@@ -72,7 +72,22 @@ const QuestionDate = ({ field, value, onChange, error }: Props) => {
     onChange({ date: undefined, isApproximate: true, approximateText: text });
   };
 
-  const disabledDays = field.nofuture ? { after: new Date() } : undefined;
+  const today = new Date();
+
+  const resolveDate = (raw: string): Date => {
+    if (raw === "today") return today;
+    return new Date(raw);
+  };
+
+  const fromDate = field.minDate ? resolveDate(field.minDate) : undefined;
+  const toDate   = field.maxDate ? resolveDate(field.maxDate)
+                 : field.nofuture ? today
+                 : undefined;
+
+  const disabledMatchers: Parameters<typeof Calendar>[0]["disabled"] = [];
+  if (fromDate) disabledMatchers.push({ before: fromDate });
+  if (toDate)   disabledMatchers.push({ after: toDate });
+  const disabledDays = disabledMatchers.length ? disabledMatchers : undefined;
 
   const displayValue = () => {
     if (isApproximate && approximateText) return approximateText;
@@ -104,6 +119,8 @@ const QuestionDate = ({ field, value, onChange, error }: Props) => {
               selected={dateValue}
               onSelect={handleDateSelect}
               disabled={disabledDays}
+              fromDate={fromDate}
+              toDate={toDate}
               initialFocus
             />
           </PopoverContent>

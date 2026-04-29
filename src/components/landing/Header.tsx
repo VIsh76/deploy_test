@@ -31,13 +31,7 @@ export const Header = () => {
         >
           How it works
         </a>
-        <a 
-          href="#pricing" 
-          className="px-2.5 py-2 text-sm font-black text-muted-foreground hover:text-foreground hover:bg-foreground/4 rounded-xl transition-colors"
-        >
-          Pricing
-        </a>
-        <a 
+        <a
           href="#faq" 
           className="px-2.5 py-2 text-sm font-black text-muted-foreground hover:text-foreground hover:bg-foreground/4 rounded-xl transition-colors"
         >
