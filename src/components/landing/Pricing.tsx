@@ -73,7 +73,7 @@ export const Pricing = () => {
         />
         <PlanCard
           title="File-ready (≤ $10k)"
-          price="$79.99"
+          price="$99.99"
           priceSuffix="/ claim"
           description="Guided intake + tailored checklist + packet to download and file."
           features={[
